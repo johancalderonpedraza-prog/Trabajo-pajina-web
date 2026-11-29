@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#000000">
+    <title>Technology · Accesorios de tecnología</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css.css">
+</head>
+
+<body>
+
+    <div class="topbar">Envío gratis desde $150.000 · Hasta 12 cuotas · Garantía en todos los productos</div>
+
+    <header class="header" id="header">
+        <div class="header__inner">
+            <a class="logo" href="#">Technology<span>.</span></a>
+            <form class="search" id="searchForm" role="search">
+                <svg class="search__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input id="q" type="search" placeholder="Buscar cargadores, audífonos, teclados…" aria-label="Buscar productos" autocomplete="off">
+            </form>
+            <button class="cartbtn" id="openCart" aria-label="Abrir carrito">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+                <span class="cartbtn__count" id="count">0</span>
+            </button>
+        </div>
+        <nav class="cats" id="cats" aria-label="Categorías"></nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero__text">
+            <span class="hero__tag">Nueva colección</span>
+            <h1>Tecnología simple.<br>Precios justos.</h1>
+            <p>Carga, audio, gaming y hogar inteligente con hasta 50&nbsp;% de descuento y envío a todo el país.</p>
+            <div class="hero__actions">
+                <button class="btn" id="heroCta">Ver ofertas</button>
+                <a class="btn btn--ghost" href="#catalog">Ver catálogo</a>
+            </div>
+            <div class="hero__stats">
+                <div><strong>45+</strong><span>productos</span></div>
+                <div><strong>12</strong><span>cuotas</span></div>
+                <div><strong>2–5</strong><span>días de entrega</span></div>
+            </div>
+        </div>
+
+        <div class="slider" id="slider" aria-roledescription="carrusel" aria-label="Productos en oferta">
+            <div class="slider__head"><span>Ofertas del momento</span></div>
+            <div class="slider__viewport" id="sliderRoot">
+                <div class="slider__track" id="sliderTrack" data-track></div>
+            </div>
+            <div class="slider__ctrl">
+                <button class="round-btn" id="prev" aria-label="Anterior"></button>
+                <div class="slider__dots" id="dots"></div>
+                <button class="round-btn" id="next" aria-label="Siguiente"></button>
+            </div>
+        </div>
+    </section>
+
+    <section class="perks">
+        <div><strong>Envío rápido</strong><span>Entrega en 2 a 5 días hábiles</span></div>
+        <div><strong>Pago seguro</strong><span>Tarjeta, PSE o contra entrega</span></div>
+        <button type="button" id="openWarranty"><strong>Garantía</strong><span>Ver términos y condiciones</span></button>
+        <button type="button" id="openSupport"><strong>Soporte</strong><span>Escríbenos por correo</span></button>
+    </section>
+
+    <main class="catalog" id="catalog">
+        <div class="catalog__bar">
+            <h2 id="title">Todos los productos</h2>
+            <span id="results" class="muted"></span>
+            <select id="sort" aria-label="Ordenar por">
+                <option value="">Más relevantes</option>
+                <option value="asc">Menor precio</option>
+                <option value="desc">Mayor precio</option>
+                <option value="rating">Mejor calificados</option>
+                <option value="disc">Mayor descuento</option>
+            </select>
+        </div>
+        <div class="grid" id="grid"></div>
+        <div class="more"><button class="btn btn--ghost btn--more" id="more">Ver más productos</button></div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__inner">
+            <div>
+                <strong class="logo">Technology<span>.</span></strong>
+                <p>Accesorios de tecnología con envío a todo el país.</p>
+            </div>
+            <div>
+                <h4>Compras</h4>
+                <p>Cómo comprar</p>
+                <p>Envíos</p>
+                <p>Medios de pago</p>
+            </div>
+            <div>
+                <h4>Ayuda</h4>
+                <p><a href="#" data-warranty>Garantías</a></p>
+                <p><a href="#" data-warranty>Devoluciones</a></p>
+                <p><a href="#" id="footSupport">Escríbenos por correo</a></p>
+            </div>
+        </div>
+        <div class="footer__copy">© 2026 Technology Johan. Proyecto académico.</div>
+    </footer>
+
+    <dialog id="support" aria-label="Soporte por correo">
+        <div class="support">
+            <button class="icon-btn" data-close-support aria-label="Cerrar">×</button>
+            <h3>Soporte por correo</h3>
+            <p>Cuéntanos qué necesitas y te respondemos lo antes posible.</p>
+            <div class="support__mail"><span id="supportMail"></span><button class="btn btn--small" type="button" id="copyMail">Copiar</button></div>
+            <form class="form" id="supportForm">
+                <label>Tu nombre<input name="nombre" required autocomplete="name"></label>
+                <label>Mensaje<textarea name="mensaje" rows="4" required></textarea></label>
+                <button class="btn btn--block" type="submit">Enviar con Gmail</button>
+                <button class="btn btn--ghost btn--block" type="button" id="viaMail">Abrir mi app de correo</button>
+            </form>
+        </div>
+    </dialog>
+
+    <dialog id="warranty" aria-label="Términos de garantía">
+        <div class="support legal">
+            <button class="icon-btn" data-close-dialog aria-label="Cerrar">×</button>
+            <h3>Garantía y devoluciones</h3>
+            <p>Términos que aplican a todos los productos de Technology.</p>
+            <h4>1. Cobertura</h4>
+            <p>La garantía cubre defectos de fabricación y fallas de funcionamiento que aparezcan con un uso normal del producto.</p>
+            <h4>2. Plazo</h4>
+            <p>Tienes mínimo 30 días calendario desde la entrega para reportar una falla. Algunos productos tienen un plazo mayor, que se indica en su empaque o en la factura.</p>
+            <h4>3. Qué no cubre</h4>
+            <ul>
+                <li>Golpes, caídas, humedad o líquidos.</li>
+                <li>Mal uso, voltaje inadecuado o instalación incorrecta.</li>
+                <li>Reparaciones o aperturas hechas por terceros.</li>
+                <li>Desgaste normal, rayones o daños estéticos.</li>
+            </ul>
+            <h4>4. Cómo solicitarla</h4>
+            <p>Escríbenos por WhatsApp o por correo con tu número de pedido, una descripción de la falla y fotos o un video. Conserva la factura y el empaque original.</p>
+            <h4>5. Solución</h4>
+            <p>Revisamos el caso en un máximo de 5 días hábiles. Si la falla se confirma, reparamos o cambiamos el producto; si no hay reemplazo disponible, devolvemos el dinero. El envío de ida lo asumimos nosotros cuando la falla es confirmada.</p>
+            <h4>6. Retracto y devoluciones</h4>
+            <p>En compras por internet puedes devolver el producto dentro de los 5 días hábiles siguientes a la entrega, sin uso y en su empaque original. El costo del envío de devolución corre por tu cuenta.</p>
+            <a class="btn btn--block" data-wa href="#" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+            <button class="btn btn--ghost btn--block" type="button" data-close-dialog>Entendido</button>
+        </div>
+    </dialog>
+
+    <dialog id="detail" aria-label="Detalle del producto"></dialog>
+
+    <div class="scrim" id="scrim"></div>
+    <aside class="drawer" id="cart" aria-label="Carrito de compras">
+        <div class="drawer__head">
+            <h2 id="cartTitle">Tu carrito</h2>
+            <button class="icon-btn" id="closeCart" aria-label="Cerrar">×</button>
+        </div>
+
+        <div class="drawer__body" id="viewCart">
+            <div class="drawer__items" id="items"></div>
+            <div class="summary">
+                <div><span>Subtotal</span><span id="subtotal">$0</span></div>
+                <div><span>Envío</span><span id="shipping">$0</span></div>
+                <div class="summary__total"><span>Total</span><span id="total">$0</span></div>
+                <button class="btn btn--block" id="checkout" disabled>Continuar compra</button>
+                <button class="btn btn--ghost btn--block" id="waCart" disabled>Pedir por WhatsApp</button>
+            </div>
+        </div>
+
+        <div class="drawer__body hidden" id="viewForm">
+            <form class="form" id="orderForm">
+                <label>Nombre completo<input name="nombre" required autocomplete="name"></label>
+                <label>Correo electrónico<input name="correo" type="email" required autocomplete="email"></label>
+                <label>Teléfono<input name="tel" type="tel" required autocomplete="tel"></label>
+                <label>Ciudad<input name="ciudad" required autocomplete="address-level2"></label>
+                <label>Dirección de envío<input name="dir" required autocomplete="street-address"></label>
+                <label>Método de pago
+                    <select name="pago"><option>Tarjeta de crédito o débito</option><option>PSE</option><option>Contra entrega</option></select>
+                </label>
+                <div class="summary__total"><span>Total a pagar</span><span id="formTotal"></span></div>
+                <button class="btn btn--block" type="submit">Confirmar pedido</button>
+                <button class="btn btn--ghost btn--block" type="button" id="back">Volver al carrito</button>
+            </form>
+        </div>
+
+        <div class="drawer__body hidden" id="viewDone">
+            <div class="done">
+                <div class="done__icon">✓</div>
+                <h3>Pedido confirmado</h3>
+                <p id="doneMsg"></p>
+                <button class="btn btn--block" id="newOrder">Seguir comprando</button>
+            </div>
+        </div>
+    </aside>
+
+    <a class="wa-float" id="waFloat" data-wa href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    </a>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="products.js"></script>
+    <script src="scrip.js"></script>
+</body>
+
+</html>
